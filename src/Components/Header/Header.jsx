@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import './Header.css';
 
 const navItems = [
@@ -7,11 +7,9 @@ const navItems = [
   { id: 'Svisit', label: 'Schedule a Visit' },
 ];
 
-const SECTIONS = navItems.map(item => item.id);
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState();
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
 
@@ -46,8 +44,7 @@ export default function Header() {
                 <li className="nav-item" key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className={`nav-link ${activeSection === item.id ? 'active' : ''
-                      }`}
+                    className={`nav-link `}
                     onClick={() => setMenuOpen(false)}
                   >
                     {item.label}
