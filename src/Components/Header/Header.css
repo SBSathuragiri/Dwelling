@@ -1,0 +1,145 @@
+.navbar-header {
+    width: 90%;
+    margin: 0 auto;
+
+}
+
+
+
+.navbar {
+    background: var(--plaster);
+    transition: all .3s ease;
+    z-index: 1000;
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+    position: fixed;
+    width: 100%;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: 'Fraunces', serif;
+    color: var(--ink) !important;
+    text-decoration: none;
+}
+
+.brand-bracket {
+    color: var(--ink);
+}
+
+.brand-bracket::after {
+    content: ".";
+    color: var(--brass);
+}
+
+.navbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+}
+
+.nav-link {
+    position: relative;
+    color: var(--ink) !important;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color .3s;
+    left: -250px;
+    top: -20px;
+}
+
+.nav-link:hover {
+    color: var(--brass) !important;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background: var(--brass);
+    transition: width .3s;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link.active {
+    color: var(--brass) !important;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background: var(--ink);
+    border-radius: 3px;
+    transition: .3s;
+}
+
+.hamburger.open span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+@media (max-width:768px) {
+
+    .hamburger {
+        display: flex;
+    }
+
+    .navbar-collapse {
+        display: none;
+        width: 100%;
+    }
+
+    .navbar-collapse.show {
+        display: block;
+    }
+
+    .navbar-nav {
+        margin-top: 15px;
+        flex-direction: column;
+        align-items: center;
+        background: var(--ink);
+        border-radius: 10px;
+        padding: 20px;
+        gap: 18px;
+    }
+
+    .nav-link {
+        color: var(--plaster) !important;
+    }
+
+    .nav-link.active {
+        color: var(--brass-light) !important;
+    }
+}
+
+@media (min-width:769px) {
+
+    .navbar-collapse {
+        display: flex !important;
+        justify-content: flex-end;
+    }
+}

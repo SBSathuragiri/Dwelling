@@ -1,0 +1,202 @@
+.hero {
+    position: relative;
+    padding: 150px 0 64px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: end;
+}
+
+@media (max-width:900px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--stone);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.eyebrow .seg {
+    width: 28px;
+    height: 1px;
+    background: var(--brass);
+}
+
+.hero h1 {
+    font-size: clamp(44px, 6.4vw, 84px);
+    line-height: 0.98;
+    color: var(--ink);
+}
+
+.hero h1 em {
+    font-style: italic;
+    color: var(--brass);
+}
+
+.hero-sub {
+    margin-top: 26px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: #4a463f;
+    max-width: 46ch;
+}
+
+.hero-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: var(--ink);
+    color: var(--plaster);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 16px 30px;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform .25s ease, background .25s ease;
+    border: 1px solid var(--ink);
+}
+
+.btn-primary:hover {
+    background: var(--pine);
+    border-color: var(--pine);
+    transform: translateY(-2px);
+}
+
+.btn-ghost {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--ink);
+    transition: border-color .2s, color .2s;
+}
+
+.btn-ghost:hover {
+    color: var(--brass);
+    border-color: var(--brass);
+}
+
+.blueprint-card {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    background: var(--plaster-2);
+    padding: 26px 24px 22px;
+}
+
+.blueprint-card::before,
+.blueprint-card::after {
+    content: "" !important;
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--brass);
+}
+
+.blueprint-card::before {
+    top: -1px;
+    left: -1px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.blueprint-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-left: none;
+    border-top: none;
+}
+
+.blueprint-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    filter: saturate(0.92);
+}
+
+.blueprint-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 16px;
+}
+
+.blueprint-meta .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--stone);
+}
+
+.blueprint-meta .val {
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.coord {
+    position: absolute;
+    font-size: 10px;
+    color: var(--stone);
+    letter-spacing: 0.08em;
+}
+
+.coord.tl {
+    top: 8px;
+    left: 16px;
+}
+
+.coord.br {
+    bottom: 8px;
+    right: 16px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 0;
+    margin-top: 56px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+}
+
+.hero-stat {
+    flex: 1;
+    padding-right: 24px;
+}
+
+.hero-stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    color: var(--ink);
+}
+
+.hero-stat .lbl {
+    font-size: 12px;
+    color: var(--stone);
+    margin-top: 4px;
+    max-width: 18ch;
+}
+
+@media (max-width:640px) {
+    .hero-stats {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
